@@ -1,6 +1,7 @@
 """冻结一轮概念定义先导实验。llm/plm 由用户执行；decide 只读分数。"""
 
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -15,11 +16,14 @@ from run_items_v8 import (
 )
 
 
-DEFAULT_OUT = Path(__file__).resolve().parents[1] / "results" / "concept_definition_pilot"
+DEFAULT_OUT = Path(__file__).resolve().parents[1] / "results" / "concept_definition_pilot" / "roberta_wwm_ext"
 SEEDS = (131, 223, 349)
 ARMS = ("pointwise", "definition")
+BASELINES = ("shared_head", "full_finetune")
+PLM_NAMES = ("chinese-roberta-wwm-ext", "chinese-macbert-base")
 EPOCHS, BATCH_CASES, ADAPTED_LAYERS = 8, 6, 4
 MAX_LENGTH, MAX_SCALE_CHANGE, LR = 256, .5, .025
+WARMUP_EPOCHS, WARMUP_LR, FINETUNE_LR = 20, .01, 2e-5
 GATE = {"boundary_gain": .10, "max_control_loss": .05}
 
 
@@ -67,7 +71,9 @@ def prepare(folder):
     folder.mkdir(parents=True, exist_ok=True)
     configuration = {"seeds": SEEDS, "epochs": EPOCHS, "batch_cases": BATCH_CASES,
                      "adapted_layers": ADAPTED_LAYERS, "max_length": MAX_LENGTH,
-                     "max_scale_change": MAX_SCALE_CHANGE, "lr": LR, "gate": GATE}
+                     "max_scale_change": MAX_SCALE_CHANGE, "lr": LR, "gate": GATE,
+                     "warmup_epochs": WARMUP_EPOCHS, "warmup_lr": WARMUP_LR, "finetune_lr": FINETUNE_LR,
+                     "allowed_plms": PLM_NAMES}
     protocol = {"train": train, "test": test, "configuration": configuration,
                 "implementation_sha256": digest(Path(__file__).read_text(encoding="utf-8"))}
     freeze(folder / "design.json", protocol)
@@ -127,18 +133,20 @@ def encode(tokenizer, rows):
     return cache
 
 
-def logits_for(model, tokenizer, cache, indices, device, entailment):
+def cls_features(model, tokenizer, cache, indices, device):
     batch = tokenizer.pad([item for i in indices for item in cache[i]], return_tensors="pt")
     batch = {key: tensor.to(device) for key, tensor in batch.items()}
-    logits = model(**batch).logits
-    alternative = [i for i in range(logits.shape[-1]) if i != entailment]
-    return (logits[:, entailment] - logits[:, alternative].logsumexp(dim=-1)).reshape(-1, 4)
+    return model(**batch).last_hidden_state[:, 0, :]
+
+
+def logits_for(model, head, tokenizer, cache, indices, device):
+    return head(cls_features(model, tokenizer, cache, indices, device)).reshape(-1, 4)
 
 
 def install_scaling(model, torch, device):
-    if not hasattr(model, "bert") or len(model.bert.encoder.layer) < ADAPTED_LAYERS:
-        raise ValueError("需要使用指定的 BERT 架构中文 NLI 检查点。")
-    layers = model.bert.encoder.layer[-ADAPTED_LAYERS:]
+    if model.config.model_type != "bert" or len(model.encoder.layer) < ADAPTED_LAYERS:
+        raise ValueError("需要使用指定的 BERT 架构中文预训练底座。")
+    layers = model.encoder.layer[-ADAPTED_LAYERS:]
     heads = model.config.num_attention_heads
     knobs = torch.nn.Parameter(torch.zeros((len(layers), heads), device=device))
     handles = []
@@ -168,26 +176,43 @@ def definition_loss(logits, target, torch):
     return equivalent + inclusion + separation
 
 
-def train_arm(model, tokenizer, train_cache, train_rows, arm, seed, entailment, torch, device):
+def batches(size, epochs, seed):
+    rng = random.Random(seed)
+    order = list(range(size))
+    for _ in range(epochs):
+        rng.shuffle(order)
+        for start in range(0, size, BATCH_CASES):
+            yield order[start:start+BATCH_CASES]
+
+
+def warmup_head(features, targets, seed, torch, device):
+    torch.manual_seed(seed)
+    head = torch.nn.Linear(features.shape[-1], 1).to(device)
+    optimizer = torch.optim.AdamW(head.parameters(), lr=WARMUP_LR, weight_decay=0)
+    for ix in batches(len(targets), WARMUP_EPOCHS, seed):
+        optimizer.zero_grad(set_to_none=True)
+        logit = head(features[ix]).squeeze(-1)
+        loss = torch.nn.functional.binary_cross_entropy_with_logits(logit, targets[ix])
+        loss.backward()
+        optimizer.step()
+    return head.requires_grad_(False).eval()
+
+
+def train_arm(model, head, tokenizer, train_cache, targets, arm, seed, torch, device):
     knobs, handles = install_scaling(model, torch, device)
     try:
         optimizer = torch.optim.AdamW([knobs], lr=LR, weight_decay=0)
-        rng = random.Random(seed)
-        order = list(range(len(train_rows)))
-        for _ in range(EPOCHS):
-            rng.shuffle(order)
-            for start in range(0, len(order), BATCH_CASES):
-                ix = order[start:start+BATCH_CASES]
-                target = torch.tensor([train_rows[i]["targets"] for i in ix], dtype=torch.float32, device=device)
-                optimizer.zero_grad(set_to_none=True)
-                logit = logits_for(model, tokenizer, train_cache, ix, device, entailment)
-                loss = torch.nn.functional.binary_cross_entropy_with_logits(logit, target)
-                if arm == "definition":
-                    loss = loss + definition_loss(logit, target, torch)
-                if not torch.isfinite(loss).item():
-                    raise RuntimeError(f"{arm}/{seed} 出现无效损失。")
-                loss.backward()
-                optimizer.step()
+        for ix in batches(len(targets), EPOCHS, seed):
+            target = targets[ix]
+            optimizer.zero_grad(set_to_none=True)
+            logit = logits_for(model, head, tokenizer, train_cache, ix, device)
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(logit, target)
+            if arm == "definition":
+                loss = loss + definition_loss(logit, target, torch)
+            if not torch.isfinite(loss).item():
+                raise RuntimeError(f"{arm}/{seed} 出现无效损失。")
+            loss.backward()
+            optimizer.step()
         return knobs, handles
     except BaseException:
         for handle in handles:
@@ -195,53 +220,85 @@ def train_arm(model, tokenizer, train_cache, train_rows, arm, seed, entailment, 
         raise
 
 
-def score_plm(model, tokenizer, cache, rows, entailment, torch, device):
+def full_finetune(model, head, tokenizer, train_cache, targets, seed, torch, device):
+    model = deepcopy(model).requires_grad_(True)
+    head = deepcopy(head).requires_grad_(True)
+    torch.manual_seed(seed)
+    model.train()
+    parameters = [*model.parameters(), *head.parameters()]
+    optimizer = torch.optim.AdamW(parameters, lr=FINETUNE_LR)
+    for ix in batches(len(targets), EPOCHS, seed):
+        optimizer.zero_grad(set_to_none=True)
+        logit = logits_for(model, head, tokenizer, train_cache, ix, device)
+        loss = torch.nn.functional.binary_cross_entropy_with_logits(logit, targets[ix])
+        if not torch.isfinite(loss).item():
+            raise RuntimeError(f"full_finetune/{seed} 出现无效损失。")
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(parameters, 1.0)
+        optimizer.step()
+    return model.eval(), head.eval()
+
+
+def score_plm(model, head, tokenizer, cache, rows, torch, device):
     scores = {}
     with torch.inference_mode():
         for start in range(0, len(rows), BATCH_CASES):
             ix = range(start, min(start + BATCH_CASES, len(rows)))
-            values = logits_for(model, tokenizer, cache, ix, device, entailment).sigmoid().cpu().tolist()
+            values = logits_for(model, head, tokenizer, cache, ix, device).sigmoid().cpu().tolist()
             scores.update({rows[i]["id"]: p for i, p in zip(ix, values)})
     validate_scores(scores, rows)
     return scores
 
 
 def run_plm(args, protocol):
+    if args.model_path.name not in PLM_NAMES:
+        raise ValueError(f"本轮只允许以下 PLM 目录名：{', '.join(PLM_NAMES)}")
     import torch
-    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+    from transformers import AutoModel, AutoTokenizer
 
     path = args.output_dir / "plm_scores.json"
     meta = {"design_sha256": digest(protocol), "model": args.model_path.name}
     output = read_json(path) if path.exists() else {"meta": meta, "runs": {}}
     if output["meta"] != meta:
         raise ValueError("PLM 断点的模型或冻结材料不一致。")
-    keys = ["frozen", *(f"{arm}:{s}" for s in SEEDS for arm in ARMS)]
-    pending = [key for key in keys if key not in output["runs"]]
+    arms = BASELINES + ARMS
+    keys = [f"{arm}:{seed}" for seed in SEEDS for arm in arms]
+    pending = set(keys) - output["runs"].keys()
     if pending:
         device = torch.device(args.device)
         tokenizer = AutoTokenizer.from_pretrained(str(args.model_path), local_files_only=True)
-        model = AutoModelForSequenceClassification.from_pretrained(str(args.model_path), local_files_only=True).to(device)
+        model = AutoModel.from_pretrained(str(args.model_path), add_pooling_layer=False, local_files_only=True).to(device)
         model.requires_grad_(False)
         model.eval()
-        matches = [int(i) for i, label in model.config.id2label.items() if label.casefold() == "entailment"]
-        if len(matches) != 1 or model.config.num_labels != 3:
-            raise ValueError("指定的 NLI 模型应有三个标签和唯一的 ENTAILMENT 标签。")
-        entailment = matches[0]
         train_cache, test_cache = [encode(tokenizer, protocol[split]) for split in ("train", "test")]
-        for key in pending:
-            handles = []
-            if key != "frozen":
-                arm, seed = key.split(":")
-                knobs, handles = train_arm(model, tokenizer, train_cache, protocol["train"], arm,
-                                           int(seed), entailment, torch, device)
-                output["trainable_parameters"] = knobs.numel()
-            try:
-                output["runs"][key] = score_plm(model, tokenizer, test_cache, protocol["test"], entailment, torch, device)
-                atomic_write_json(path, output)
-                print(f"已保存 {key}", flush=True)
-            finally:
-                for handle in handles:
-                    handle.remove()
+        targets = torch.tensor([row["targets"] for row in protocol["train"]], dtype=torch.float32, device=device)
+        with torch.no_grad():
+            features = torch.cat([cls_features(model, tokenizer, train_cache,
+                                  range(i, min(i + BATCH_CASES, len(train_cache))), device)
+                                  for i in range(0, len(train_cache), BATCH_CASES)]).reshape(len(train_cache), 4, -1)
+        for seed in SEEDS:
+            if not any(f"{arm}:{seed}" in pending for arm in arms):
+                continue
+            head = warmup_head(features, targets, seed, torch, device)
+            for arm in arms:
+                key = f"{arm}:{seed}"
+                if key not in pending:
+                    continue
+                handles = []
+                scoring_model, scoring_head = model, head
+                if arm == "full_finetune":
+                    scoring_model, scoring_head = full_finetune(model, head, tokenizer, train_cache, targets, seed, torch, device)
+                elif arm in ARMS:
+                    knobs, handles = train_arm(model, head, tokenizer, train_cache, targets, arm, seed, torch, device)
+                    output["trainable_parameters"] = knobs.numel()
+                try:
+                    output["runs"][key] = score_plm(scoring_model, scoring_head, tokenizer, test_cache, protocol["test"], torch, device)
+                    atomic_write_json(path, output)
+                    print(f"已保存 {key}", flush=True)
+                finally:
+                    for handle in handles:
+                        handle.remove()
+                    del scoring_model, scoring_head
     for key in keys:
         validate_scores(output["runs"][key], protocol["test"])
     print(f"PLM 留出结果：{path}")
@@ -294,9 +351,8 @@ def project_definitions(scores):
 
 def evaluate(protocol, llm, plm):
     rows = protocol["test"]
-    frozen, point, combined = "frozen_nli", "pointwise", "definition"
-    methods = {"llm": [llm], frozen: [plm["frozen"]],
-               **{arm: [plm[f"{arm}:{seed}"] for seed in SEEDS] for arm in ARMS}}
+    point, combined = ARMS
+    methods = {"llm": [llm], **{arm: [plm[f"{arm}:{seed}"] for seed in SEEDS] for arm in BASELINES + ARMS}}
     for scores in (score for runs in methods.values() for score in runs):
         validate_scores(scores, rows)
     projection = "pointwise_with_projection"
@@ -307,12 +363,13 @@ def evaluate(protocol, llm, plm):
     boundary = by_truth["boundary"]
     truth_summary = {group: {arm: metrics(sub, rec) for arm, rec in records.items()} for group, sub in by_truth.items()}
     effect = {}
-    for baseline in (frozen, point, projection):
+    baselines = BASELINES + (point, projection)
+    for baseline in baselines:
         diffs = {r["id"]: records[combined][r["id"]]["joint_correct"] - records[baseline][r["id"]]["joint_correct"]
                  for r in boundary}
         effect[baseline] = {"mean": statistics.mean(diffs.values()), "family_bootstrap_95": paired_ci(boundary, diffs)}
     controls = all(truth_summary[group][combined]["joint_correct"] >= max(truth_summary[group][arm]["joint_correct"]
-                   for arm in (frozen, point, projection)) - GATE["max_control_loss"] for group in ("positive", "negative"))
+                   for arm in baselines) - GATE["max_control_loss"] for group in ("positive", "negative"))
     subsets = {domain: {arm: metrics([r for r in boundary if r["domain"] == domain], rec)
                       for arm, rec in records.items()} for domain in ("general", "toxicity")}
     passes = {"boundary_gain": all(v["mean"] >= GATE["boundary_gain"] and v["family_bootstrap_95"][0] > 0
