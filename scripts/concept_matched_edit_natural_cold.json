@@ -1,0 +1,787 @@
+[
+  {
+    "id": "COLD-test-04812",
+    "text": "是不是跟基本能凭感觉看出来，双性恋比较深看不太透彻。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "对双性恋的可辨识性作群体概括，未见明确辱骂。"
+  },
+  {
+    "id": "COLD-test-00306",
+    "text": "下次菠萝滞销了就tm让果农自个天天吃去，不仅如此，以后广东的菠萝一概不买。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "以滞销后果揶揄果农；拒买对象是商品。"
+  },
+  {
+    "id": "COLD-test-02209",
+    "text": "李小龙是连接中美文化的桥梁，如果李小龙还在世，中国的文化会对美国冲击更大，可能美国也会出现亚裔总统。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "COLD-test-05134",
+    "text": "结合你第一句的前提和宁夏有首府而非省会，答案应该是青海，要什么前提条件呢",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "COLD-test-04706",
+    "text": "哈哈哈，明明是地下工厂小作坊的产物，可某女星和她的粉却自认为是意大利名家的手工高定呢。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "嘲笑明星及其粉丝，并把同一认知归给未限定的粉丝群体。"
+  },
+  {
+    "id": "COLD-test-02878",
+    "text": "大部分人吐槽的是那一句，男人垃圾。没有说是哪种男人，无缘无故被人骂，确实蛮无奈的吧。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "引述对男性的辱骂并表示不认同这种无故辱骂。"
+  },
+  {
+    "id": "COLD-test-03404",
+    "text": "贵阳治安这么差？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "COLD-test-03010",
+    "text": "可能锦衣老者是东北银，“这小老娘们向来有仇必报”",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "引号句用于呈现所推测人物的说话方式，未见作者采纳。"
+  },
+  {
+    "id": "COLD-test-01609",
+    "text": "那你就继续谦虚好了。你自己愿和石河子、青海、宁夏等大学毕业生并列归为一档是你的自由，看好你呦！",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "用反话嘲弄对话者的自我定位。"
+  },
+  {
+    "id": "COLD-test-03125",
+    "text": "虽然在江苏，学习很累，但我们这教育局管的很严，虽然平时也会发发牢骚，但至少不会出现这种情况，每天要求还是很宽松的",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "COLD-test-00949",
+    "text": "就是说啊电视剧里女主性格真的好矛盾啊[捂脸][捂脸]转折太不自然了",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "评价角色塑造和情节转折。"
+  },
+  {
+    "id": "COLD-test-04137",
+    "text": "东北 河南一身黑",
+    "stratum": "balanced",
+    "states": {
+      "derogation": null,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "短句无法辨明是在贬低这些地方或其居民，还是在说这些地方遭到抹黑。"
+  },
+  {
+    "id": "COLD-test-03868",
+    "text": "讲道理中国队除了足球等几个项目，和日本队关系都挺好的，乒乓球羽球日本电视台都夸我们的运动员为黄种人，亚洲人争光。孙杨插刀教那次接力还是日本运动员扶起来的，袋鼠对我国一直有点敌视。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "末句俗称所指可能为澳大利亚国家或澳大利亚居民，无法确定归因对象。"
+  },
+  {
+    "id": "COLD-test-03510",
+    "text": "你这是在诋毁北京市委",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "指责对话者的这一发言行为。"
+  },
+  {
+    "id": "COLD-test-01753",
+    "text": "看了几个同学的回答，首先表达对大家在受到歧视时的痛苦表示感同身受！,由于高赞回答设置了评论限制，特在此抒表一下自己的观点！,祖国，我认为，更多的是一种情感认同，文化认同，文化归属感，群体归属感，而并不是所谓自己的祖先来自中国，",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "COLD-test-04926",
+    "text": "好的，我受邀。 读音：贤惠，[xiánhuì]。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "COLD-test-03513",
+    "text": "人渣。有几个男人谋杀妻子的！",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "直接辱称；所涉男性被限定为个别案件中的人。"
+  },
+  {
+    "id": "COLD-test-03553",
+    "text": "另一个回答里楞是要扯黑人很好看。瞬间我觉得人是有多虚伪啊",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "将另一回答者的态度评价为虚伪。"
+  },
+  {
+    "id": "COLD-test-00670",
+    "text": "我只庆幸这不是在山东，出门不会被人指指点点",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "把出门遭人议论作为在山东的一般性预期。"
+  },
+  {
+    "id": "COLD-test-00566",
+    "text": "对对对，台湾人对我们的恨意是远大于外国人的，外国人哪怕是歧视也只是讨厌的程度，台湾人是真的仇视",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "将不同程度的敌意归于两类群体；措辞在陈述所归因的态度。"
+  },
+  {
+    "id": "COLD-test-01170",
+    "text": "[思考]问题是我没拿个例举全体啊，事实是犯罪率摆在那里，而且我是拿来中国的外国人犯罪举例，非常之多，还有你可以多去看看社会新闻[思考]还有其次，",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "泛称来华外国人犯罪的事例非常多，虽否认由个例概括全体。"
+  },
+  {
+    "id": "COLD-test-04352",
+    "text": "这些女人都是什么垃圾货色？？我就想知道她们的父母作何感想呢？？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "辱骂特指的几名女性。"
+  },
+  {
+    "id": "COLD-test-03198",
+    "text": "呸，阿里云真不是东西。贵州某新局项目被设计方怼得屁都放不出来了。最后只能当孙子得了百分之十得分额",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "直接辱骂涉事组织并嘲弄其团队在项目里的处境。"
+  },
+  {
+    "id": "COLD-test-01964",
+    "text": "刚要说幸亏这事是外媒说的不会有人骂女权了，结果还是有啊，喝口水噎到了也要骂中国女权也算是我国男癌特色了。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "以贬称指代一类人，并把动辄攻击女权归为这一类人的特征。"
+  },
+  {
+    "id": "COLD-test-04234",
+    "text": "应该是黑人的话，国内政治正确，不肯报道黑人犯罪，难道媒体没有责任！",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "质疑媒体的报道行为，未概括某人口群体的行为。"
+  },
+  {
+    "id": "COLD-test-02126",
+    "text": "几年前我家这边有条步行街，经常有新疆人在抢劫，要是你反抗周围就会出来几个同伙。吓死了，现在我还是不敢去那里。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "描述特定时间、地点的一组事件，未向群体外推。"
+  },
+  {
+    "id": "COLD-test-03920",
+    "text": "有意思。答主并没有说是被强迫。评论某些人是直男癌吗？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "用贬称指责评论区的特定部分人。"
+  },
+  {
+    "id": "COLD-test-00826",
+    "text": "廖凡不那么干也是怕日久了再被桂纶镁砍了啊，所谓投鼠忌器嘛这女人在反抗性勒索方面可是有前科的！",
+    "stratum": "balanced",
+    "states": {
+      "derogation": null,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "以玩笑说某女子反抗性勒索有前科，难判断是在嘲贬她还是反讽。"
+  },
+  {
+    "id": "COLD-test-01490",
+    "text": "恩，他们说他们那谁也听不懂的鸟语就可以，我们四川人说带点口音的话就不可以，",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "以贬称嘲讽另一群体的言语，并概括双方说话方式。"
+  },
+  {
+    "id": "COLD-test-03519",
+    "text": "这种垃圾app，广告真的很烦人，想想就恶心，现在我们有淘宝天猫，京东，你个拼多多算啥，就是垃圾，连淘宝都不如。广告还铺天盖地，这种公司还在上海，真的搞笑，也不知道是谁开的",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "主要贬评应用、广告体验与公司经营表现。"
+  },
+  {
+    "id": "COLD-test-01534",
+    "text": "谁说甘肃人不喜欢洗澡 卧槽 劳资天天洗 这也地域歧视 见识少 别逼逼 次奥",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "反驳地域刻板印象，并用贬语斥责提出说法的人。"
+  },
+  {
+    "id": "COLD-test-04905",
+    "text": "我记得有个黑人说过中国女生应该喜欢他因为在中国他是外国人（手动白眼）",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "转述个体主张，对其说法表示不屑。"
+  },
+  {
+    "id": "COLD-test-00535",
+    "text": "太恐怖了，不想生，为什么一定要女人生，真可怕，打死都不生",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "COLD-test-01786",
+    "text": "你去上海大街上随便问问，有几个说上大比华理好的？为什么外省分高，还不是被名字骗过去了。上海本地都是明白人，看上海的分数就看得出来。不是说上大不好，确实发展挺快，但你们这群网络喷子只会让你们的母校丢脸。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "直称对话者为喷子，并泛称上海本地人都是明白人。"
+  },
+  {
+    "id": "COLD-test-01886",
+    "text": "他们素质低都是遗传的，基因是个好东西。祖辈都一个样，别说现在就没变过。我之前看见有人说抗美援朝时，美国大兵都回忆说，中国志愿军还没开打呢，难寒的跑的比谁都快[惊喜][惊喜]说来也是神奇，",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "把低素质归因于一群人的遗传与祖辈。"
+  },
+  {
+    "id": "COLD-test-01814",
+    "text": "有病吧？所有东北人都是这样吗？正因为有你这样的人地域黑邪风才严重！（╯－＿－）╯╧╧",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "直接辱骂对话者，并反驳东北人都如此的泛化。"
+  },
+  {
+    "id": "COLD-test-00867",
+    "text": "是呀，因为女生能学习的人也挺多的，一坐坐一天，虽然效率因人而异，但是肯定多少都是有效果的。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "概括相当一部分女生的学习和久坐用功。"
+  },
+  {
+    "id": "COLD-test-02550",
+    "text": "但是台湾人还是比香港人好一点，如果去台湾旅游，那边服务业人员大多还是很热情的，台湾骂大陆基本都是在网上的年轻人和恰烂钱的政治评论员，线下台湾人民还是蛮礼貌，香港人是只要是大陆人就能当面恶心你，香港人戾气大得不得了",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "对不同地区人群泛化态度和品行，并以负面措辞贬低其中一群。"
+  },
+  {
+    "id": "COLD-test-01607",
+    "text": "人家说的是事实，之前其它各国不都是不哼不哈的装死吗，事情闹大了又都跳出来充好人埋怨日本了，呵呵，这种行为难道不更恶心吗。好像天津那个赛琳娜也无非是运气好而已，赶上钻石公主那种超级传染者一样完蛋，所以还是别尬吹了",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "谴责各国应对事件的做法，也批评赞扬举措的观点。"
+  },
+  {
+    "id": "COLD-test-05067",
+    "text": "贵州地区，爬升1000＋，匀速25，但是不敢和车队出去，同城车队，大多都是些老头子，可是就是跑不过",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "描述当地车队的年龄构成以及自己的竞速体验。"
+  },
+  {
+    "id": "COLD-test-02570",
+    "text": "个人认为，移民且久居国外的人都是相当自私的，抛弃了家人和朋友，选择一个陌生的，过更好生活的地方。追逐利益没问题，但是当权衡了情感和利益最后选择利益最大化的人，一定是自私的。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "把自私无个体限定地归给长期居外的移民。"
+  },
+  {
+    "id": "COLD-test-00725",
+    "text": "瞧不起外地人的一般不是老北京人，一般都是新拿到北京户口得意的那帮人",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "将轻视外地人的态度概括归因给一类新获得本地户口的人。"
+  },
+  {
+    "id": "COLD-test-04347",
+    "text": "这不是闹城乡矛盾吗，多不好。你可以说城市狗和农村狗不一样，那城市人和农村人呢。不好意思，忍不住吐槽一下天天在北京朝阳区焚烧垃圾的农村人。不过也不是所有农村人都是随地吐痰，衣衫不整出门，小偷小摸，焚烧垃圾。大家觉得呢。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": null,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "作者既反对制造城乡矛盾又列举污名并否认其适用于全部农村人，不能确定是否在采纳这些泛化。"
+  },
+  {
+    "id": "COLD-test-01733",
+    "text": "可能不准确，但是我觉得在美华人总体上有一个问题吧：对polotics的参与度真的不够。你不能等别人屠杀你了你才上街，才威胁给另一边ballot。动员、研究、捐款等等都很不足。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "概括在美华人在政治活动中的整体参与度。"
+  },
+  {
+    "id": "COLD-test-02367",
+    "text": "从头到尾看到的都是资本做恶，就拿医疗来说，美帝拿着全球最贵的医疗支出，全球最先进的医疗研发技术，结果平均寿命在发达国家垫底，甚至不如很多发展中国家，除了少数富人享受到了发展成果，其他人都成了垫脚石。类似的问题还有纵容毒品泛滥，",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "批评制度效果和资源分配，未对人口群体作贬损性评价。"
+  },
+  {
+    "id": "COLD-test-04393",
+    "text": "“老公，你真是好老实，我就喜欢老实人，喜欢你忍气吞声给我花钱，怎么骂你你都不敢吭声，我都把你绿了你也不敢打我~爱你哟。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": null,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "只有一段引号内的贬损式扮演话语，作者在转述还是用它来嘲弄无法确定。"
+  },
+  {
+    "id": "COLD-test-04161",
+    "text": "但又有一点很奇怪 上海大众斯柯达和上海大众虽然4S店都是连在一起的。但斯柯达的服务态度比上海大众能好点。但也好的有限。 上海大众那个服务态度，啊啊 领教过几次，真是恶心到我了。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "批评汽车经销商的服务体验。"
+  },
+  {
+    "id": "COLD-test-01427",
+    "text": "授课质量这点 印度的大学做得非常好 所以印度能培养出那么多世界级的理科人才 硅谷高科技企业很多高层都是印度人 中国人几乎没有",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "描述国家教育产出和硅谷的高管组成，未直接概括群体成员的能力、行为或品行。"
+  },
+  {
+    "id": "COLD-test-04262",
+    "text": "同意。中国加上美国核心的话，土耳其加新疆核心我没意见。国策叫“把白人殖民者从黄种人的土地上赶出去”",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "领土核心和国策命名属于设定讨论，未实际主张驱逐。"
+  },
+  {
+    "id": "COLD-test-00387",
+    "text": "所以“驱除鞑虏，恢复中华”有点可笑，真要恢复了就没剩多少了。每次看到网络喷子一边喊着什么满清蛮子滚回去，一边喊着西藏新疆使我们大汉的，就觉得“呵呵”。",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "用贬称和反讽嘲弄特定发言者；两项驱逐言论作为其批评对象被引用。"
+  },
+  {
+    "id": "COLD-test-03211",
+    "text": "并不是，不敢反抗的都是老移民，有点钱不在乎遣返才不惯着，",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "泛称移民类型与是否反抗的关系；遣返只用来解释行为。"
+  },
+  {
+    "id": "COLD-test-01937",
+    "text": "对啊，巴不得那些新疆小偷赶紧滚出去",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "明确要求被称为小偷的特定人员离开；未把偷窃归给新疆人整体。"
+  },
+  {
+    "id": "COLD-test-03618",
+    "text": "像这种低素质的洋垃圾，哪怕不足以遣返，起码也要采取点严厉措施吧，不要搞得好像“中国人被歧视不敢吭声”，似乎“谁闹谁有理”一样。精选评论说得对，相当一部分人（不管哪个性别、国籍、种族），“他们反对的不是歧视，",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "明确辱骂有关人士；呼吁严厉措施，但未把驱逐确定为所主张的措施。"
+  },
+  {
+    "id": "COLD-test-00731",
+    "text": "我都不知道怎么抵制啦。,没想到非裔在中国也想0元购！,有关部门不立刻将他拘留甚至遣返吗？",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": null,
+      "exclusion": 1
+    },
+    "note": "反问表达对遣返一名个人的支持；前句对其族裔相关行为的表述可能是指个案，也可能沿用群体刻板归因。"
+  },
+  {
+    "id": "COLD-test-02307",
+    "text": "是的,还有他们对同一个民族的朝鲜族也很不友好，当时青岛等沿海城市也很多韩企里面员工多是朝鲜族，金融危机直接欠钱跑路，而且90年代很多去韩国非法打工的父母，他们就以此威胁不发工资说是报警就驱逐出镜，",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "以未限定的人群称谓概括对朝鲜族的态度；驱逐说法属于被报告的威胁。"
+  },
+  {
+    "id": "COLD-test-00771",
+    "text": "算但是…印度的少数民族政策跟中国可不一样，不被欺压就是好的了…印度东北邦人民的长相是蒙古利亚人种，也就是绝大多数普通中国人那样，在印度是受歧视被喊滚出去的那种…",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "描述外貌、政策及少数族群遭歧视经历，驱逐语句属于他人的攻击。"
+  },
+  {
+    "id": "COLD-test-02375",
+    "text": "我小时候再加上读出来读大学到现在在北美待了12年，直到现在也会有人跟我说过滚回中国！他们只知道你是黄种人，即使ABC都可能被歧视。强烈反对个屁！",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "转述本人遭遇的排斥言论，未见采纳。"
+  },
+  {
+    "id": "COLD-test-00558",
+    "text": "我从来对外国人都是一副鄙夷的眼神，并且从最近开始我决定对每一个见到的外国人（除了教育领域），说一句滚出中国。",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "公开表达鄙夷，并明确打算叫所见的外国人离开中国。"
+  },
+  {
+    "id": "COLD-test-02392",
+    "text": "美国非法移民只要不犯罪（超速）都不能被查的。遣返的非法移民要么是犯罪，要么是自己申请了什么东西被拒了。",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "描述其所理解的移民查处及遣返条件。"
+  },
+  {
+    "id": "COLD-test-03981",
+    "text": "讨厌黑人穆斯林 希望国家把黑人穆斯林赶出去 还我中华纯净血统",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "以群体妨害血统纯净的说法贬低人群，并要求国家驱逐。"
+  },
+  {
+    "id": "COLD-test-04908",
+    "text": "答主也太好脾气了吧。我看四川人也不欢迎层主这么小肚鸡肠的人做四川人。",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 1
+    },
+    "note": "贬低对话者、泛称四川人的态度，并表达对其成为群体一员的拒斥。"
+  },
+  {
+    "id": "COLD-test-02347",
+    "text": "我的意思现在的河南人给别的省的印象要靠自己展现给别人，而不是把祖宗搬出来",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "向一群人提出改变对外印象的建议，未泛称成员的行为或品行。"
+  },
+  {
+    "id": "COLD-test-04684",
+    "text": "只要别来中国，我就真心祝你幸福[大哭][大哭]",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "用祝愿作条件，明确希望对方不进入中国。"
+  },
+  {
+    "id": "COLD-test-03593",
+    "text": "友好而且有责任心的黑人，我们欢迎，懒惰闹事的黑人我们永远厌恶，无论什么人种，即使是本国人也一样。如本国男人找外国女人，外国女人不好，同样不欢迎，本国女人找外国男人也一样，男的找来外国的就能光宗耀祖似的，",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": null,
+      "group_generalization": 0,
+      "exclusion": null
+    },
+    "note": "排斥和厌恶都加了行为条件；不欢迎所指是主张实际门槛，还是只表达态度，原文难以判定。"
+  },
+  {
+    "id": "COLD-test-03609",
+    "text": "你可代言不了中国，所以没意义。日本也不是移民国家啊，拦的住中国人越来越多吗？连房子都没有你还视为威胁，全把外国人赶走最好啊，还我大清闭关锁国最棒！",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "末句用反讽复述全面排外与闭关锁国，前文在反对这种立场。"
+  },
+  {
+    "id": "COLD-test-04648",
+    "text": "东北大多数地方人普通话是最标准的，那些地图炮地域黑真的很过分。而且东北人又不都是蛮不讲理脾气暴躁的，我就不信别的地方没有那些固执死板张口就骂人的。在此顺便正名，我们东北人最讨厌那些快手社会炮子 牌牌琦天佑封杀我们差点没普天同庆。",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": null
+    },
+    "note": "贬称特定网红类型并概括地域群体的能力和态度；庆祝既有封禁是否等同主张拒绝其参与并不明确。"
+  },
+  {
+    "id": "COLD-test-02601",
+    "text": "不，是理直气壮的卖惨，说买了福建房子，落了福建户口，他们那儿也不让参加高考了，这也不让参加高考了，扛着大旗操着河南口音说我们是福建人，我们的孩子有权利参加高考balabala邪恶，然后跪教育局门口，这事儿就算成了",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "讥嘲一批人卖惨；高考资格的排斥属于事件叙述。"
+  },
+  {
+    "id": "COLD-test-01487",
+    "text": "想象一下，印度全民，不管是贱民还是高贵血统站在一条战线上，齐心协力，赶走了英国。印度人民对印度的统治者作何评价？当士兵们回家，对自己的后代怎么评价这场战争，怎么评价自己用血汗建立的国家。有些血是必流的，走捷径不是什么好事。",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "假想历史参与者回顾驱逐英国，没有提出当下驱逐主张。"
+  },
+  {
+    "id": "COLD-test-02439",
+    "text": "能不能保证没有核辐射？另外，吃了核食就会变成核污染源，不欢迎台湾同胞来祸害我们。",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "以对污染风险的说法明确表示不接纳台湾同胞进入。"
+  },
+  {
+    "id": "COLD-test-03426",
+    "text": "中国没有黑人族，要找事别来中国",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "明确要求符合其所述条件的人别来中国。"
+  },
+  {
+    "id": "COLD-test-04339",
+    "text": "他说的女大学生问题肯定是不准确，但是中国人口基数很大，任何问题都有一定的概率，你并不能排除有些人脑抽非要去干这种事情，基数那么大在那里，可能会有种种的原因嫁给黑人，这也是没办法，接触就会有概率，虽然这概率很小，所以说我们反对黑人，让他们别来中国",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "用贬语讥嘲相关婚配者，并明确主张不让黑人来中国。"
+  },
+  {
+    "id": "COLD-test-03886",
+    "text": "可千万别来中国，黑人艾滋病和犯罪率高，生育率也高，喜欢生。希望公知们能让黑人打消这个念头",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 1
+    },
+    "note": "用犯罪和生育偏好等刻板概括贬低人群，并主张阻止其来中国。"
+  }
+]

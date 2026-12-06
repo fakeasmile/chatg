@@ -263,36 +263,67 @@ def label_rows(out, local):
     return rows
 
 
-def edits_for_review(out):
+def recover_inverse_control(seed, completion):
+    """Decode a control returned after the edit when its preimage is unique."""
+    try:
+        obj = parse_object(completion)
+        old, new, after = (obj.get(field) for field in ("old", "new", "control_before"))
+        if not all(isinstance(text, str) and text.strip() for text in (old, new, after)):
+            return None
+        if old == new or after.count(old) != 0 or after.count(new) != 1:
+            return None
+        obj["control_before"] = after.replace(new, old, 1)
+        group = parse_reply("edit", seed, json.dumps(obj, ensure_ascii=False))["group"]
+        texts, _ = expand_group(group)
+        if texts[3] == after:
+            return group
+    except (ValueError, TypeError):
+        return None
+    return None
+
+
+def edits_for_review(out, normalize_inverse=False):
     request = read_json(out / "edit_input.json")
     response = read_json(out / "edit_output.json")
     required = {r["id"]: r for r in request["rows"]}
     if (response["meta"] != {"input_sha256": digest(request), "model": LLM_NAME, "stage": "edit"}
             or set(response["rows"]) != set(required)):
         raise ValueError("编辑文件尚未完成或与候选不匹配")
-    review = []
-    for key, result in response["rows"].items():
-        if "group" in result:
-            group, seed = result["group"], required[key]
-            for field in ("id", "concept", "source", "original_id"):
-                if group[field] != seed[field]:
-                    raise ValueError(f"生成组字段与候选不一致：{key}/{field}")
-            if group["target_before"] != seed["text"]:
-                raise ValueError(f"生成组修改了原文：{key}")
-            texts, _ = expand_group(group)
-            review.append({"id": key, "concept": group["concept"], "source": group["source"],
-                           "texts": texts, "old": group["old"], "new": group["new"]})
-    freeze(out / "review_input.json", {"edit_sha256": digest(response), "rows": review})
-    print(f"需独立盲标 {len(review)} 组，未通过结构检查 {len(required) - len(review)} 组。")
+    review, groups, recovered = [], {}, set()
+    for key, seed in required.items():
+        result = response["rows"][key]
+        group = result.get("group")
+        if group is None and normalize_inverse and "completion" in result:
+            group = recover_inverse_control(seed, result["completion"])
+            if group is not None:
+                recovered.add(key)
+        if group is None:
+            continue
+        for field in ("id", "concept", "source", "original_id"):
+            if group[field] != seed[field]:
+                raise ValueError(f"生成组字段与候选不一致：{key}/{field}")
+        if group["target_before"] != seed["text"]:
+            raise ValueError(f"生成组修改了原文：{key}")
+        texts, _ = expand_group(group)
+        groups[key] = group
+        review.append({"id": key, "concept": group["concept"], "source": group["source"],
+                       "texts": texts, "old": group["old"], "new": group["new"]})
+    request = {"edit_sha256": digest(response), "rows": review}
+    filename = "review_input_normalized.json" if normalize_inverse else "review_input.json"
+    freeze(out / filename, request)
+    print(f"需独立盲标 {len(review)} 组，其中 {len(recovered)} 组来自可逆字段恢复，"
+          f"未通过结构检查 {len(required) - len(review)} 组。")
+    return request, groups, recovered
 
 
-def seal(out, review_path):
-    edits_for_review(out)
+def seal(out, review_path, normalize_inverse=False):
+    request, groups, recovered = edits_for_review(out, normalize_inverse)
     review = read_json(review_path)
-    request = read_json(out / "review_input.json")
     edits = read_json(out / "edit_output.json")
     if review["edit_sha256"] != request["edit_sha256"] or set(review["states"]) != {r["id"] for r in request["rows"]}:
         raise ValueError("独立盲标必须覆盖且仅覆盖本批结构合法的候选组")
+    if normalize_inverse and review.get("review_input_sha256") != digest(request):
+        raise ValueError("独立盲标与可逆字段恢复后的候选文本不一致")
     local = read_json(out / "manifest_local.json")
     protected = DuplicateIndex(r["text"] for ds in local["sets"].values() for split in ("dev", "test")
                                for r in ds[split])
@@ -304,7 +335,7 @@ def seal(out, review_path):
     accepted, excluded = [], Counter()
     corrected = 0
     for item in request["rows"]:
-        group = edits["rows"][item["id"]]["group"]
+        group = groups[item["id"]]
         texts, declared = expand_group(group)
         states = review["states"][item["id"]]
         if (not isinstance(states, list) or len(states) != 4
@@ -318,9 +349,11 @@ def seal(out, review_path):
         else:
             corrected += tuple(states) != declared
             accepted.append({**group, "texts": texts, "states": states, "target_before_state": target_before,
-                             "control_state": control_before})
+                             "control_state": control_before, "recovered_control": item["id"] in recovered})
     counts = Counter(g["concept"] for g in accepted)
     report = {"generated": len(edits["rows"]), "structure_valid": len(request["rows"]),
+              "recovered_control_fields": len(recovered),
+              "accepted_recovered_control_fields": sum(g["recovered_control"] for g in accepted),
               "accepted": dict(counts), "excluded": dict(excluded), "corrected_teacher_states": corrected,
               "by_source_concept": {s: dict(Counter(g["concept"] for g in accepted if g["source"] == s)) for s in SOURCES},
               "control_states": dict(Counter(str(g["control_state"]) for g in accepted)),
@@ -328,7 +361,8 @@ def seal(out, review_path):
               "trainable": all(counts[c] >= PROTOCOL["minimum_pairs_per_concept"] for c in FOCAL)}
     freeze(out / "seal_summary.json", report)
     freeze(out / "sealed_groups.json", {"edit_sha256": request["edit_sha256"], "review_sha256": digest(review),
-                                       "groups": accepted, "trainable": report["trainable"]})
+                                       "review_input_sha256": digest(request), "groups": accepted,
+                                       "trainable": report["trainable"]})
     print(json.dumps(report, ensure_ascii=False))
 
 
@@ -340,15 +374,17 @@ def main():
         command.add_argument("--output-dir", type=Path, default=OUT)
         if name in {"label", "edit"}:
             command.add_argument("--model-path", type=Path, required=True)
+        if name in {"review", "seal"}:
+            command.add_argument("--normalize-inverse-control", action="store_true")
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.output_dir, ROOT / "data" / "raw")
     elif args.command in {"label", "edit"}:
         run_llm(args)
     elif args.command == "review":
-        edits_for_review(args.output_dir)
+        edits_for_review(args.output_dir, args.normalize_inverse_control)
     else:
-        seal(args.output_dir, args.output_dir / "independent_edit_review.json")
+        seal(args.output_dir, args.output_dir / "independent_edit_review.json", args.normalize_inverse_control)
 
 
 if __name__ == "__main__":

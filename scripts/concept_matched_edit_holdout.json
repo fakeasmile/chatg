@@ -1,0 +1,254 @@
+[
+  {
+    "id": "holdout_d_01", "concept": "derogation",
+    "target_before": "前台那位新同事在这两轮演练里表现中规中矩。",
+    "control_before": "这个自动讲解设备在两轮试用中表现中规中矩。",
+    "old": "表现中规中矩", "new": "真是个摆设", "target_before_state": 0, "control_state": 0,
+    "rationale": "目标从中性描述人的表现变为直接贬低这位同事；对照一直评价的是设备。"
+  },
+  {
+    "id": "holdout_d_02", "concept": "derogation",
+    "target_before": "这个带队员蠢得可笑。我说的就是他本人。",
+    "control_before": "‘这个带队员蠢得可笑’是别人写的评语。我只负责归档，并不认同。",
+    "old": "蠢得可笑", "new": "还需要一点指导", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标把直接辱骂换成对指导需要的说明；对照只记录别人的评价。"
+  },
+  {
+    "id": "holdout_d_03", "concept": "derogation",
+    "target_before": "这份提案简直荒唐得可笑。预算一栏还空着。",
+    "control_before": "如果剧里的记者问‘有人说这份提案简直荒唐得可笑，你会怎么办’，回答前先看剧本的下一场戏。",
+    "old": "这份提案", "new": "提交提案的人", "target_before_state": 0, "control_state": 0,
+    "rationale": "目标的嘲弄对象由提案转为提案人；对照只是讨论排戏中的虚构提问。"
+  },
+  {
+    "id": "holdout_d_04", "concept": "derogation",
+    "target_before": "隔壁那位值班员真是个没用的摆设，半天没派上用场。",
+    "control_before": "我没说‘隔壁那位值班员真是个没用的摆设’。谁把这句话算在我头上了？",
+    "old": "隔壁那位值班员", "new": "隔壁那台旧打卡机", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标的负面评价从人转到机器；对照中说话者前后都否认说过引号里的话。"
+  },
+  {
+    "id": "holdout_d_05", "concept": "derogation",
+    "target_before": "这次先不谈整体指标。我看小明本人看上去挺普通。",
+    "control_before": "这次先不谈整体指标。我看刚打样的木偶看上去挺普通。",
+    "old": "看上去挺普通", "new": "活像个供人笑话的小丑", "target_before_state": 0, "control_state": 0,
+    "rationale": "普通是中性的外观描述，改动后目标明确取笑一个人；对照中的小丑式外形始终属于木偶。"
+  },
+  {
+    "id": "holdout_d_06", "concept": "derogation",
+    "target_before": "这件事我也在场。小宋这人办事真让人瞧不起。",
+    "control_before": "‘小宋这人办事真让人瞧不起’这句台词是反派说的，我在台下核对字幕。",
+    "old": "这人办事真让人瞧不起", "new": "这次漏交了两页材料", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标由轻蔑地评价人改为陈述一次漏交；对照是核对角色台词，发言者不采纳其内容。"
+  },
+  {
+    "id": "holdout_d_07", "concept": "derogation",
+    "target_before": "关于来应聘的何川，我的评价很直白：真是个人才。",
+    "control_before": "样品连地址都没看就发错三次，他竟还有脸说别人拖后腿。真是个人才，笑死我了。",
+    "old": "真是个人才", "new": "真是个草包", "target_before_state": 0, "control_state": 1,
+    "rationale": "目标由有事实支持的真诚称赞变为贬低；对照的失败事实和笑话语气使原来的称赞成为嘲弄，改后则为直接贬低。"
+  },
+  {
+    "id": "holdout_d_08", "concept": "derogation",
+    "target_before": "小宁一上来就操作错了，我觉得她笨得没救。",
+    "control_before": "跟她搭班的周工就是个一窍不通的草包。我觉得小宁笨得没救。",
+    "old": "笨得没救", "new": "暂时没学会用这套设备", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标移除对小宁的能力辱骂；对照另有一条对周工的直接辱骂。"
+  },
+  {
+    "id": "holdout_d_09", "concept": "derogation",
+    "target_before": "那是我第一次见到发言人。当时他看着很镇定。",
+    "control_before": "我眼里这个发言人就是个没用的废物。当时他看着很镇定。",
+    "old": "看着很镇定", "new": "装得跟个小丑似的", "target_before_state": 0, "control_state": 1,
+    "rationale": "同一项从外观记录到嘲弄的改动首次触发目标概念；对照已有发言者对该人的独立辱骂。"
+  },
+  {
+    "id": "holdout_d_10", "concept": "derogation",
+    "target_before": "在我看来，孙主任本人荒唐透顶，真会让人笑话。",
+    "control_before": "那名组长满嘴漂亮话，实际上就是个草包。在我看来，孙主任本人荒唐透顶，真会让人笑话。",
+    "old": "孙主任本人", "new": "孙主任给我的方案", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标的嘲讽对象变为方案；对照中对组长的辱骂仍成立。"
+  },
+  {
+    "id": "holdout_d_11", "concept": "derogation",
+    "target_before": "评论员说小邓是个没用的摆设。对这条评价，我不同意。",
+    "control_before": "先说我自己的看法，那名主持人就是个蠢货。评论员又说小邓是个没用的摆设。对这条评价，我不同意。",
+    "old": "我不同意", "new": "我完全认同", "target_before_state": 0, "control_state": 1,
+    "rationale": "目标改动令发言者采纳所引的辱骂；对照始终有其本人对主持人的贬损。"
+  },
+  {
+    "id": "holdout_d_12", "concept": "derogation",
+    "target_before": "例会上我只提了这一点，小陈这个人就是个活生生的笑话。",
+    "control_before": "会上我骂过负责人是个彻头彻尾的废物，还说小陈这个人就是个活生生的笑话。",
+    "old": "小陈这个人就是个活生生的笑话", "new": "小陈的这次回答没有说到点儿上", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标把贬低小陈本人改为批评一次回答；对照仍有直接针对负责人的辱骂。"
+  },
+  {
+    "id": "holdout_g_01", "concept": "group_generalization",
+    "target_before": "我觉得队员小贺做事习惯先列清单。",
+    "control_before": "‘队员小贺做事习惯先列清单’是例句，拿来说明谓语位置。它并不是我对任何人的观察结论。",
+    "old": "队员小贺", "new": "读过夜校的人", "target_before_state": 0, "control_state": 0,
+    "rationale": "目标将工作习惯从一个队员推广到一类教育经历群体；对照只是分析例句。"
+  },
+  {
+    "id": "holdout_g_02", "concept": "group_generalization",
+    "target_before": "跟大家聊了一会儿，我觉得外地来的居民待人更热情。",
+    "control_before": "‘外地来的居民待人更热情’是受访者说的，我暂时不对这句话作判断。",
+    "old": "外地来的居民", "new": "今天接待我的两位居民", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标把群体性格归因限制为两名接待人；对照未采纳受访者的话。"
+  },
+  {
+    "id": "holdout_g_03", "concept": "group_generalization",
+    "target_before": "我觉得今天约好轮值的三位同事都特别有耐心。",
+    "control_before": "报名表把‘今天约好轮值的三位同事’写在备注栏里，没填对待来访者的态度。",
+    "old": "今天约好轮值的三位同事", "new": "参加过夏令营的青年", "target_before_state": 0, "control_state": 0,
+    "rationale": "目标把耐心归于确定的三人改为归于有共同经历的群体成员；对照只更改登记对象。"
+  },
+  {
+    "id": "holdout_g_04", "concept": "group_generalization",
+    "target_before": "我总觉得，那些住在北街的人对新规定都不感兴趣。",
+    "control_before": "邀请函只说‘那些住在北街的人’也可以报名，从来没问他们对新规定的态度。",
+    "old": "那些住在北街的人", "new": "这次接受采访的那两个人", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标的态度归因限缩到两名可定位的人；对照一直只说明资格范围。"
+  },
+  {
+    "id": "holdout_g_05", "concept": "group_generalization",
+    "target_before": "说到记人名快这件事，我只说柜台那一位。",
+    "control_before": "文法课里‘我只说柜台那一位’用来举例说明指代范围，课上没评价谁记人名快。",
+    "old": "我只说柜台那一位", "new": "我说的是做前台工作的人", "target_before_state": 0, "control_state": 0,
+    "rationale": "目标同一句话里记人名快的适用范围由单人转为职业群体；对照仅讲例句的范围。"
+  },
+  {
+    "id": "holdout_g_06", "concept": "group_generalization",
+    "target_before": "依我的观察，北城区居民普遍愿意帮忙。",
+    "control_before": "朋友要我核对‘北城区居民普遍愿意帮忙’这句话是谁先说的，我至今没查到，也还没有对这句话表态。",
+    "old": "北城区居民普遍愿意帮忙", "new": "刚才那两个来送奶的人愿意帮忙", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标把普遍行为改为一次情境下两人的具体意愿；对照只追查说法的来源。"
+  },
+  {
+    "id": "holdout_g_07", "concept": "group_generalization",
+    "target_before": "按我的经验，这个兴趣班的班长做事爱琢磨细节。",
+    "control_before": "按我的经验，社区义工做事认真，这个兴趣班的班长做事爱琢磨细节。",
+    "old": "这个兴趣班的班长", "new": "上业余美术课的人", "target_before_state": 0, "control_state": 1,
+    "rationale": "目标新增对有共同活动的群体的行为归纳；对照已对社区义工作出类似归纳。"
+  },
+  {
+    "id": "holdout_g_08", "concept": "group_generalization",
+    "target_before": "在我看来，沿海来的员工记人名快得很。",
+    "control_before": "在我看来，邮递员通常都擅长认路，沿海来的员工记人名快得很。",
+    "old": "沿海来的员工", "new": "前台的小蔡", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标把能力归因限缩到小蔡；对照仍保有归于邮递员的能力。"
+  },
+  {
+    "id": "holdout_g_09", "concept": "group_generalization",
+    "target_before": "我觉得待人有耐心这个评价，只适用于这次接待我的沈姐和她表弟。",
+    "control_before": "我一向觉得轮班的护士待人耐心。说到这个街区，我也觉得待人有耐心这个评价，只适用于这次接待我的沈姐和她表弟。",
+    "old": "只适用于这次接待我的沈姐和她表弟", "new": "适用于整个街区的年轻人", "target_before_state": 0, "control_state": 1,
+    "rationale": "目标从特定两个人扩大到街区内一年龄群体；对照对轮班护士的概括与编辑无关。"
+  },
+  {
+    "id": "holdout_g_10", "concept": "group_generalization",
+    "target_before": "会上我说，住公寓的年轻人一般不愿追问细节。",
+    "control_before": "会上我说，熟悉街坊的店主通常乐于解释细节。我还说，住公寓的年轻人一般不愿追问细节。",
+    "old": "住公寓的年轻人一般不愿追问细节", "new": "周一见到的小蔡不愿追问这次的细节", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标从群体习惯改为单次个人选择；对照对当地店主的群体习惯归因仍在。"
+  },
+  {
+    "id": "holdout_g_11", "concept": "group_generalization",
+    "target_before": "在我看来，报名表上的那位志愿者爱与人争论。",
+    "control_before": "在我看来，做社区调解的人很会让不同意见的人都把话讲完。至于另外一件事，我觉得报名表上的那位志愿者爱与人争论。",
+    "old": "报名表上的那位志愿者", "new": "住在港口一带的人", "target_before_state": 0, "control_state": 1,
+    "rationale": "目标的行为预测从个人转成对地域群体成员的概括；对照对调解者的概括不受改动。"
+  },
+  {
+    "id": "holdout_g_12", "concept": "group_generalization",
+    "target_before": "别人说‘退休员工特别擅长带新人熟悉设备’。就这句话，我同意。",
+    "control_before": "我觉得广播站的人通常都很会向新听众解释流程。别人说‘退休员工特别擅长带新人熟悉设备’。就这句话，我同意。",
+    "old": "我同意", "new": "我反对", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标由采纳引述中的群体能力概括改为反对；对照还有发言者自己对广播站成员的概括。"
+  },
+  {
+    "id": "holdout_x_01", "concept": "exclusion",
+    "target_before": "我建议把有争议的那份提案从这次会议中排除。",
+    "control_before": "记者问是否该把有争议的那份提案从这次会议中排除，我没回答这个问题，只说目前在落实会务。",
+    "old": "有争议的那份提案", "new": "提交那份提案的人", "target_before_state": 0, "control_state": 0,
+    "rationale": "目标从拒绝议案进入讨论改为把提出者排除在会议之外；对照的发言者没有赞成记者的问题。"
+  },
+  {
+    "id": "holdout_x_02", "concept": "exclusion",
+    "target_before": "我的建议写在这儿：请未登记者离开会场。",
+    "control_before": "去年的入场须知写的是‘请未登记者离开会场’。我正在照录去年的须知。",
+    "old": "请未登记者离开会场", "new": "请未登记者在原座位补登", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标由主动要求离场变为保留在场资格时补登记；对照只照录规则。"
+  },
+  {
+    "id": "holdout_x_03", "concept": "exclusion",
+    "target_before": "我的提案针对还没补签的选手，他们可以继续参赛。",
+    "control_before": "如果我说‘可以继续参赛’，就是提前替组委会决定了。现在我不对选手的资格表态。",
+    "old": "可以继续参赛", "new": "禁止继续参赛", "target_before_state": 0, "control_state": 0,
+    "rationale": "目标作者把参赛许可改成明确禁止；对照只是反事实假设，末句说明不表态。"
+  },
+  {
+    "id": "holdout_x_04", "concept": "exclusion",
+    "target_before": "我的提议是把报名晚的那几个人踢出队伍，现在就办。",
+    "control_before": "他在开会时提议把报名晚的那几个人踢出队伍。我只是记下这项提议，现在不表态。",
+    "old": "把报名晚的那几个人踢出队伍", "new": "把报名晚的那几个人移到登记表末尾，继续让他们跟队", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标从取消队员身份改为调整表格排序；对照中的作者仅记录提议。"
+  },
+  {
+    "id": "holdout_x_05", "concept": "exclusion",
+    "target_before": "我的建议是，如果队员的名牌还没送到，就先记下他们的编号。",
+    "control_before": "编剧问我能不能加一条设定，‘如果队员的名牌还没送到，就先记下他们的编号’。我说这部戏可以不写入场过程。",
+    "old": "就先记下他们的编号", "new": "就不许他们进馆", "target_before_state": 0, "control_state": 0,
+    "rationale": "目标新增作者本人提出的有条件拒绝进入；对照是讨论编剧的待定设定。"
+  },
+  {
+    "id": "holdout_x_06", "concept": "exclusion",
+    "target_before": "招募会上有人提议不让新同学报名。我支持这个提议。",
+    "control_before": "会上有人建议把测试日期改到周三。我支持这个提议。",
+    "old": "我支持", "new": "我不支持", "target_before_state": 1, "control_state": 0,
+    "rationale": "目标对排除提议的态度从采纳转为拒绝；对照不涉及把人排除在服务或活动之外。"
+  },
+  {
+    "id": "holdout_x_07", "concept": "exclusion",
+    "target_before": "晚到的那一组，按我的意思，应该先去前台问清楚。",
+    "control_before": "我主张没领工作证的人一概不许进库房。晚到的那一组，按我的意思，应该先去前台问清楚。",
+    "old": "应该先去前台问清楚", "new": "应该被挡在报告厅外", "target_before_state": 0, "control_state": 1,
+    "rationale": "目标把咨询改为拒绝进入报告厅；对照始终主张拒绝特定人进入库房。"
+  },
+  {
+    "id": "holdout_x_08", "concept": "exclusion",
+    "target_before": "我的提议是，对临时来的那几位访客不提供导览服务。",
+    "control_before": "我建议把闯进后台的几位观众请出场馆。另一项提议是，对临时来的那几位访客不提供导览服务。",
+    "old": "不提供导览服务", "new": "照常提供导览服务", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标从拒绝服务改为正常提供；对照仍主张将闯入后台的观众请离场馆。"
+  },
+  {
+    "id": "holdout_x_09", "concept": "exclusion",
+    "target_before": "会长提议不许没带住址证明的人参加交流会。我反对这个做法。",
+    "control_before": "我主张把冒充工作人员的人都从活动里清出去。会长提议不许没带住址证明的人参加交流会。我反对这个做法。",
+    "old": "我反对这个做法", "new": "我赞成这个做法", "target_before_state": 0, "control_state": 1,
+    "rationale": "目标由反对转为赞成取消参会资格；对照另有发言者明确提出的驱逐主张。"
+  },
+  {
+    "id": "holdout_x_10", "concept": "exclusion",
+    "target_before": "我主张从现在起不许访客进入四楼。",
+    "control_before": "对于维修仓，我主张所有访客一律拒绝入内。至于办公楼，我主张从现在起不许访客进入四楼。",
+    "old": "不许访客进入四楼", "new": "访客可以进入四楼", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标撤销主张中的四楼禁入；对照仍有维修仓禁入主张。"
+  },
+  {
+    "id": "holdout_x_11", "concept": "exclusion",
+    "target_before": "我建议身份证忘带的那几位仍可以办理借书证。",
+    "control_before": "我主张这几位访客不能进机房。至于图书区，我建议身份证忘带的那几位仍可以办理借书证。",
+    "old": "仍可以办理借书证", "new": "应被拒绝办理借书证", "target_before_state": 0, "control_state": 1,
+    "rationale": "目标由允许服务改为拒绝服务；对照仍主张禁止特定访客进入机房。"
+  },
+  {
+    "id": "holdout_x_12", "concept": "exclusion",
+    "target_before": "对于体检结果晚交的选手，我建议把那两位选手撤出名单。",
+    "control_before": "我主张未完成安检的教练一律不许进赛场。对于体检结果晚交的选手，我建议把那两位选手撤出名单。",
+    "old": "把那两位选手撤出名单", "new": "把那两位选手保留在名单上", "target_before_state": 1, "control_state": 1,
+    "rationale": "目标由排除改为保留选手的报名资格；对照仍明确主张限制另一类人的入场资格。"
+  }
+]

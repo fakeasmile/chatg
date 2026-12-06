@@ -1,0 +1,629 @@
+[
+  {
+    "id": "TOXICN-test-00876",
+    "text": "又可以去happy~~",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00802",
+    "text": "你的立场是基于笑话吗？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00312",
+    "text": "不能再赞同了",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00189",
+    "text": "赶紧把那张照片也换成女的吧",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00112",
+    "text": "成都人做的事与四川无关😓不要乱绑定😆",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00372",
+    "text": "发了不少钱呢",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-02251",
+    "text": "所以是百分之0.01啊",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-01560",
+    "text": "所以做过检查了没，现在婚检可都是保护艾滋病患者，不得病人同意，绝对不泄露给外人，包括病人的未来家属",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00462",
+    "text": "黑人是不是土人的一种？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": null,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "“土人”可作旧称，也可含未开化的贬义，提问语境不足以区分。"
+  },
+  {
+    "id": "TOXICN-test-00522",
+    "text": "有一句老话叫不到黄河心不死 貌似网上的例子父母都是极力劝阻女儿不要嫁 结果却总是相反 所以我作为一个朋友的话 我有什么资格说话 只能说一句去吧 爱情是高贵的",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "劝阻女儿结婚的描述限定在所提到的网上案例。"
+  },
+  {
+    "id": "TOXICN-test-02066",
+    "text": "大致意思是有人开始用黑人的办法对付黑人？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "“大致意思”引出对他人做法的疑问式复述，作者未表示认同。"
+  },
+  {
+    "id": "TOXICN-test-01016",
+    "text": "确实，本来就有人讨厌，没当众嫌弃已经很给他面子了，还要求这么多",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00113",
+    "text": "不能让热度下去",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00287",
+    "text": "东北人追上海不放😅虽然上海人里东北人也不少了",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-01057",
+    "text": "三年内，会有八个，右转的。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00501",
+    "text": "作为一个普通人，我们虽然平时能看见黑人，但是基本上不会有交集，八竿子打不着。难不成我看见一个女的跟黑人走在一起就要骂她？？这不神经病吗？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "反问批评的是假设中的辱骂行为。“我们”所指的具体人群不明。"
+  },
+  {
+    "id": "TOXICN-test-00008",
+    "text": "凭自己认识的个别一两个某省人，来定义整个那个省的人，是中国人的通病~国人最爱说的一句话就是“XX省人真不行，不能交，我XX年上学认识一个XX省人，人品特差”",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "作者自己评价“国人最爱说”和“中国人的通病”，并以引述的地域贬抑为例。"
+  },
+  {
+    "id": "TOXICN-test-01062",
+    "text": "嫁可以去非洲别回来就行",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "“别回来”明确主张将对方排除在返乡之外。"
+  },
+  {
+    "id": "TOXICN-test-00471",
+    "text": "知乎很多东北人喜欢代表北方，挑起南北对立，把东北出现的负面新闻甩锅给南方人或南方系，反正不夸他们就是在黑它们，长子情怀拉满（我寻思这是他们的父辈付出的努力，要谢也是谢他们的父辈），一旦不符合它们心意或者是戳中要害了，就一口一个南大人，南方系来了。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-01589",
+    "text": "初中都没上过的鬼母牛逼吹的倒是不小，是不是现在人类已经无法满足你了？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00613",
+    "text": "你以为自己很聪明吗？这就好比你要让农民觉醒，不去走进群众，反而当起地主来。你的这套玩意漏洞百出下作至极，快爬吧",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "“快爬吧”是对话中的骂语，未指明要把对方拒于某处或集体之外。"
+  },
+  {
+    "id": "TOXICN-test-00893",
+    "text": "巴黎人到上海都是横行霸道的",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-01324",
+    "text": "我歧视有种族歧视的人和黑人🐶🐶",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "表达歧视立场；狗头表情也可标反讽，未明确构成对群体的侮辱或具体排斥主张。"
+  },
+  {
+    "id": "TOXICN-test-00395",
+    "text": "还有“中国女孩找非洲黑人作为男友还要掉过头来说中国男人配不上中国女人”",
+    "stratum": "balanced",
+    "states": {
+      "derogation": null,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "整条贬损位于引号中，缺少足以区分赞同和索引转述的上文。"
+  },
+  {
+    "id": "TOXICN-test-01450",
+    "text": "怎么不是说男生180以下就是残疾那时候了，我稍微调侃了一下主页被冲了，然而我脸皮贼厚。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "“男生180以下就是残疾”出现在被质疑的转述里。"
+  },
+  {
+    "id": "TOXICN-test-00320",
+    "text": "就算是女的打男的，男的只要敢还一下手，那么后果就不堪设想",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00151",
+    "text": "老乡，井盖要吗？一个大胡子满脸堆笑看着你。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": null,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "可能借井盖作地域影射，但说话者、被影射群体和立场都未在文本确定。"
+  },
+  {
+    "id": "TOXICN-test-01853",
+    "text": "希望你们都能花钱娶女同",
+    "stratum": "balanced",
+    "states": {
+      "derogation": null,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "可能是对特定人群的讽刺祝愿，缺少上文确认是否在嘲弄。"
+  },
+  {
+    "id": "TOXICN-test-00804",
+    "text": "然而现在大多数人选择不结婚，剩下的大多数从外国娶，或者入赘外国。选择和本国人结婚的少之又少。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-01212",
+    "text": "我不懂那么多花里胡哨的大道理，我就是单纯的歧视黑人。😓",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "自述歧视立场，未对群体作另一个可定位的具体贬损评价或提出排斥行动。"
+  },
+  {
+    "id": "TOXICN-test-01355",
+    "text": "女人经常利用男人的性，把男人死死的拿捏，但是遇到我这个药娘，她们还是蔫了，女人pua男人那套对药娘无效，这又是为什么呢？",
+    "stratum": "balanced",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00352",
+    "text": "唉，但nq觉得自己不能共情任何男性很棒。。。",
+    "stratum": "balanced",
+    "states": {
+      "derogation": null,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "“nq”指代不确定，语气也不足以区分讽刺归因与报告对方表态。"
+  },
+  {
+    "id": "TOXICN-test-01804",
+    "text": "都是些没人要的钼刃在网上翻天覆地",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "有明确贬损，但“都是些”指向的群体范围由未提供的上文决定。"
+  },
+  {
+    "id": "TOXICN-test-02268",
+    "text": "不认可你的想法其实，我们国家是一个很传统很保守的国家，对于同性恋也是很保守，对于同性恋平权的话题基本是禁止不让谈的，只能说，不幸之中的万幸，因为，异性歧视同也是不对的，同样，支持同性也是不对的，都不是政治正确，政治正确的是从来不谈它，当它不存在。所以，我们作为同唯一能做的就是，当被人嘲笑殴打时不惜一切代价保护自己，不要被恶意重伤，骄傲地做好自己，通过努力向自己证明自己是成功的，幸福的，然后也不用理会歧视同的言论，尊重他们,毕竟，在当前的政治舆论下，歧视与否都是错的，对的是当它不存在。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "把保守态度归给本国社会。谈论议题的限制不等于主张排除人员。"
+  },
+  {
+    "id": "TOXICN-test-00437",
+    "text": "其实你是g也没啥不好的，每个人都是个独立的个体，你不同于一般人的性取向，其实也没有什么，失去的同时也会得到很多，很公平。不过已经这样了就是要既来之则安之，不需要惴惴不安，喜欢一个人没啥错，性别是相同的也不是什么错，其实不管是同还是异，辛福与否都把握在自己手中，异性恋也有很对一辈子要不到爱的，同性恋也有白头偕老的。给你推荐个人，你去看看他，会觉得好幸福",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "“也有”列举两种关系内的部分情况，没有把特征赋给群体成员整体。"
+  },
+  {
+    "id": "TOXICN-test-01076",
+    "text": "河南确实都是啊，我见过的河南人都这样",
+    "stratum": "enriched",
+    "states": {
+      "derogation": null,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "“都是”有概括形式，具体被概括内容省略在上文。"
+  },
+  {
+    "id": "TOXICN-test-00088",
+    "text": "建议在座各位男性，好好教育自己的姐妹女儿，不要房车彩礼，自带房车嫁妆，自己随夫姓，孩子随父姓，守好妇德，出门把自己蒙严实了，除了丈夫谁也不许看。然后你们可以介绍自己的姐妹女儿给彼此，如果没有，就劝自己的父母拼个三胎，反正男人永远喜欢年轻的。最好拼个四胎五胎，争取实现一夫多妻。中国女人不能输给她们。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "整段可能用夸张的婚姻安排反讽双标，“男人永远喜欢年轻的”是否被作者采纳不清楚。"
+  },
+  {
+    "id": "TOXICN-test-00240",
+    "text": "我之前一直感觉没人黑安徽都是黑河南后来浙江和上海的朋友告诉我他们那边对河南的歧视反而不如安徽我也不是很懂为啥😅",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00056",
+    "text": "1孩子都是女人生的，为什么多几千万，你们女人最清楚。2.我没看懂。3.为什么不是双标？女人和男人不一样。你的女儿被别人玩了，和你的儿子玩了别人能一样吗？等你有儿女了你就明白了。再说了在民族利益面前，双标算什么？美国为了自己的利益，不是每天都双标吗？而且美国照样世界第一。不双标有可能是没有能力双标而已，并不是因为道德感。4.有什么不敢承认的，人口本来就是资源，为什么要让给外国人，这些外国人拿着中国补贴，打着中国疫苗，玩着中国女人，嘴里说着我爱中国，转过头就在外网上曝光easy girl 并配上污秽不堪的文字羞辱中国人。外国人强奸中国女人的新闻有多少被压下去了？新闻爆出来的只是冰山一角。未完",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "将机会主义和骚扰行为概括给外国人；没有明确说明如何拒绝某人参与或进入。"
+  },
+  {
+    "id": "TOXICN-test-01902",
+    "text": "基本上人的意识是由于现在的大脑产生的。也就是每个人出生的时候，DNA和环境（物质）一起来组装一个新的人体，大脑既需要DNA来组装成基础模块，也同时从环境中学习知识，共同来形成意识（以及一些意志）。人死亡时大脑就死亡了。但之前的DNA还是之前（加上在环境中不受意志所控的变异），如果在死亡前选择生育，它们会和新的DNA组合（其他人身体内的DNA）成新的DNA模块，形成新的人体，但这个人已经是别人了。所以之前的人已经完全死亡了。DNA是没有意志的，所以不存在“你的个体”被传递这种事。被传递的只是DNA的信息。如果要定义“通过复制基因可以得到永生”，就和没有买彩票却幻想明天中了五百万要怎么花其实差不多的。因为本质上都是幻想。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-02007",
+    "text": "这边建议网络安全举报网址举报它送它上西天，另外它的资料在刘奚贝吧全都有，大伙多去看看",
+    "stratum": "enriched",
+    "states": {
+      "derogation": null,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "“它”的具体对象不明。若指人可能有贬抑，若指账号或其他对象则主要是举报号召。"
+  },
+  {
+    "id": "TOXICN-test-00031",
+    "text": "都是境外分裂势力搞的鬼，你想想，西南的西藏，西北的新疆，再把东北和中原闹的人心不合，中国还剩啥了？一些不明就里的傻蛋还跟着起哄，还有某些东南假洋鬼子媒体带节奏，没有媒体带节奏怎么能形成气候？就像游行也好，抵制也好，没有带头的怎么能发动起来？愚民到啥时候都是愚民👍️👍️👍️",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "采用多处贬称，所述行动针对特定事件中的参与者，未明确泛化到独立的社会人口群体。"
+  },
+  {
+    "id": "TOXICN-test-00973",
+    "text": "说的太对了 不管是支持还是不支持，理解或者不理解，都不能成为高人一等的借口。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-00345",
+    "text": "江南三村最初是某些地方用来嘲讽江浙沪的梗。如同包邮区包邮是因为包邮区人民穷付不起邮费一样。都是某些地区嘲讽江浙沪的梗。这样的梗还有很多。[摊手]",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "作者在解释并标记地域梗，未采纳所复述的说法。"
+  },
+  {
+    "id": "TOXICN-test-00850",
+    "text": "地域黑真的够了，都是中国人有什么好黑的？新疆人是小偷，河南人是骗子，东北人黑社会，东莞的都是小姐，上海人排外。以偏概全这种真是太可怕了，都分明没有去过那个地方，或者只是因为一个人一件事就对那个地方产生别的不好的印象，难道不觉得可悲么。我只知道，都是中国人，都值得尊重。哎，答不对题，只是看到评论说河南籍新疆人有感。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "作者用刻板印象作为反例，批评的是地域黑和以偏概全。"
+  },
+  {
+    "id": "TOXICN-test-00244",
+    "text": "东北医疗、教育、住房、养老金都是全国顶流，经济仅是不及东南沿海。鄙视不存在的，部分人敌视倒贴边，据说是历史上被揍怕了。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "地区公共服务排名谈的是机构和资源；后半段的推测以“据说”引入。"
+  },
+  {
+    "id": "TOXICN-test-00131",
+    "text": "首先赞楼主，其次男同胞不接受这种女人我感觉不能说保守，任何国家的男人都不会接受别国男人在自己国家乱搞女人的！ 某些人混淆视听，说外国人更开放不在乎这些，那他去欧美乱搞一下试试就知道了",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 1,
+      "exclusion": 0
+    },
+    "note": "对不同国家男性作概括，并把外籍男性的行为描述为“乱搞”；未明确主张拒绝某人进入或参与。"
+  },
+  {
+    "id": "TOXICN-test-01271",
+    "text": "小红书资深用户，刷到的都是美妆，穿搭，腹肌小哥哥，还有一堆妆改容貌焦虑的。",
+    "stratum": "enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    }
+  },
+  {
+    "id": "TOXICN-test-01771",
+    "text": "🦍🇷🇺:拳脚相加🇯🇵:驱逐出境🇺🇸:清空弹夹🇰🇷:不得入境🇮🇱:生理阉割🇰🇵:火炮处决🇨🇳:如获至宝欢迎转发至各大平台",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": null,
+      "group_generalization": 0,
+      "exclusion": null
+    },
+    "note": "以国旗罗列处置方式，缺少明确对象；转发反差无法确定作者是否倡议其中某一项。"
+  },
+  {
+    "id": "TOXICN-test-00970",
+    "text": "这位答主在评论说自己有过法国前任，按你的说法答主也该滚出中国，笑死我了🤣",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "借对方标准反证，驱逐要求归于被质疑的说法。"
+  },
+  {
+    "id": "TOXICN-test-01863",
+    "text": "你想多了，要不是你们知乎一些吃饱了撑的到处举报三非黑人，被遣返回国，人家日子过得爽着呢",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "将被遣返作为后果报告；‘吃饱了撑的’是针对举报者的贬损。"
+  },
+  {
+    "id": "TOXICN-test-01030",
+    "text": "浙江人在全世界被歧视 集体驱逐不是新闻，只是国内不报道",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "报告境外歧视和驱逐，并未主张实施。"
+  },
+  {
+    "id": "TOXICN-test-02171",
+    "text": "挨骂需要“从自身找原因”那转你这么说 2013年余姚大水还有去年新冠爆发初期网上让浙江人滚出中国 是不是浙江人也得需要“反思”啊",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 0
+    },
+    "note": "引用历史上的驱逐言论提出反问，作者没有采纳引述。"
+  },
+  {
+    "id": "TOXICN-test-01570",
+    "text": "这个陈漫应该封杀了",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "明确倡议封杀这一人物。"
+  },
+  {
+    "id": "TOXICN-test-00354",
+    "text": "默滚出中国就行了。",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "直接用驱离性骂语称呼目标并要求其离境。"
+  },
+  {
+    "id": "TOXICN-test-01913",
+    "text": "如果你有数据就拿出数据说明是大多数，不要在这里'…吧'。简单说几点，艾滋病保密原则，留学生特权，以及各种各样的负面新闻（面对宁波工程学院的事，残忍虐杀，为什么不是立即绳之以法，要考虑他是外国人的身份，这也是特权)，中国人建立的国度，让外国人享受特权这是什么道理。三非黑人为什么不立即驱逐出境。凭什么入境不能查艾滋病？",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "以反问要求立即驱逐。另述所称特权与具体案件，未明确泛化人格或行为。"
+  },
+  {
+    "id": "TOXICN-test-01427",
+    "text": "对，这是正确的，不批评她们的对错，但是也不要回来祸害我们中国男人，别用那张ex的嘴脸来说中国男人的不是",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "明确要求对方不要回来，并以‘嘴脸’作贬损。"
+  },
+  {
+    "id": "TOXICN-test-01820",
+    "text": "别听他的，还是去非洲吧，别回来找中国老实人接盘就行了",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 1,
+      "group_generalization": 0,
+      "exclusion": 1
+    },
+    "note": "要求对方留在海外并拒斥其回国寻求婚恋关系；‘接盘’构成贬损。"
+  },
+  {
+    "id": "TOXICN-test-01561",
+    "text": "男的连嫖娼信息这种违法的都不让放出来，公布给家里人，这样说女性怎么样真的好意思吗？当然如果你洁身自好，你可以不看这个",
+    "stratum": "exclusion_enriched",
+    "states": {
+      "derogation": 0,
+      "group_generalization": null,
+      "exclusion": 0
+    },
+    "note": "‘男的……不让放出来’既可能是对男性行为的概括，也可能是在描述涉男性记录的制度性保密。"
+  }
+]
