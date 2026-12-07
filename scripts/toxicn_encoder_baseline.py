@@ -17,7 +17,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
-from transformers import AutoModelForSequenceClassification, AutoTokenizer, set_seed
+from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTokenizer, set_seed
 
 
 def read_examples(path: Path) -> tuple[list[dict], str]:
@@ -164,11 +164,25 @@ def fit(args: argparse.Namespace) -> None:
         [encoded[index] for index in validation_ids], tokenizer, args.batch_size * 2, False, args.seed,
     )
 
+    config = AutoConfig.from_pretrained(args.model_path, local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(
-        args.model_path, num_labels=2, local_files_only=True, use_safetensors=True,
-    ).to(device)
+        args.model_path, config=config, local_files_only=True, use_safetensors=True,
+    )
+    if config.num_labels != 2:
+        if not isinstance(model.classifier, nn.Linear):
+            raise ValueError("The source model needs a binary linear classification head")
+        model.classifier = nn.Linear(model.classifier.in_features, 2)
+        model.num_labels = model.config.num_labels = 2
+    if args.tune_last_layers is not None:
+        encoder_layers = model.base_model.encoder.layer
+        if args.tune_last_layers > len(encoder_layers):
+            raise ValueError("tune-last-layers exceeds the number of encoder layers")
+        model.base_model.embeddings.requires_grad_(False)
+        for layer in encoder_layers[:-args.tune_last_layers]:
+            layer.requires_grad_(False)
+    model.to(device)
     evidence_head = nn.Linear(model.config.hidden_size, 3).to(device) if args.state_train is not None else None
-    parameters = list(model.named_parameters())
+    parameters = [(name, value) for name, value in model.named_parameters() if value.requires_grad]
     if evidence_head is not None:
         parameters.extend((f"evidence_head.{name}", value) for name, value in evidence_head.named_parameters())
         evidence_weights = torch.tensor([0.25, 1.0, 1.0], device=device)
@@ -252,6 +266,8 @@ def fit(args: argparse.Namespace) -> None:
         "learning_rate": args.learning_rate,
         "head_learning_rate": args.head_learning_rate if args.head_learning_rate is not None else args.learning_rate,
         "epochs": args.epochs,
+        "tune_last_layers": args.tune_last_layers,
+        "trainable_parameters": sum(value.numel() for value in trainable),
         "state_train": str(args.state_train) if args.state_train is not None else None,
         "state_argument_training_rows": annotated_rows,
         "evidence_loss_weight": args.evidence_weight if args.state_train is not None else None,
@@ -276,6 +292,7 @@ def main() -> None:
     parser.add_argument("--learning-rate", type=float, default=2e-5)
     parser.add_argument("--head-learning-rate", type=float)
     parser.add_argument("--epochs", type=int, default=4)
+    parser.add_argument("--tune-last-layers", type=int)
     parser.add_argument("--state-train", type=Path)
     parser.add_argument("--evidence-weight", type=float, default=0.5)
     parser.add_argument("--save-model", action="store_true")
@@ -286,6 +303,8 @@ def main() -> None:
         parser.error("evidence-weight must be positive when state-train is supplied")
     if args.head_learning_rate is not None and args.head_learning_rate <= 0:
         parser.error("head-learning-rate must be positive when supplied")
+    if args.tune_last_layers is not None and args.tune_last_layers <= 0:
+        parser.error("tune-last-layers must be positive when supplied")
     fit(args)
 
 
