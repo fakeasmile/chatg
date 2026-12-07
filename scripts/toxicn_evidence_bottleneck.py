@@ -203,9 +203,13 @@ def evaluate(args: argparse.Namespace) -> None:
             "mean_iou_given_true_state": float(ious[val, column][y].mean()),
         }
 
-    text = np.clip(text_logits, -6, 6)[:, None]
-    calibrator = LogisticRegression(C=0.5, max_iter=1000).fit(text[calibration], targets[calibration])
-    offset = calibrator.decision_function(text)
+    if args.fixed_offset:
+        offset = text_logits
+    else:
+        text = np.clip(text_logits, -6, 6)[:, None]
+        calibrator = LogisticRegression(C=0.5, max_iter=1000).fit(text[calibration], targets[calibration])
+        offset = calibrator.decision_function(text)
+    report["input_logits_are_calibrated"] = args.fixed_offset
     baseline = offset > 0
 
     def describe(score, weights=None):
@@ -265,6 +269,7 @@ def main() -> None:
     parser.add_argument("--reuse-witnesses", type=Path)
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--confidence", choices=["joint", "presence"], default="joint")
+    parser.add_argument("--fixed-offset", action="store_true", help="Use externally calibrated text log odds as-is")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=32)
     args = parser.parse_args()

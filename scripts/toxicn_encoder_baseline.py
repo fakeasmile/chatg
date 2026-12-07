@@ -127,8 +127,8 @@ def scores_at_zero(labels: np.ndarray, scores: np.ndarray) -> dict:
     }
 
 
-def select_fold(labels: np.ndarray, fold: int, split_seed: int) -> tuple[np.ndarray, np.ndarray]:
-    splitter = StratifiedKFold(n_splits=5, shuffle=True, random_state=split_seed)
+def select_fold(labels: np.ndarray, fold: int, split_seed: int, n_splits: int = 5) -> tuple[np.ndarray, np.ndarray]:
+    splitter = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=split_seed)
     return list(splitter.split(np.zeros(len(labels)), labels))[fold]
 
 
@@ -143,7 +143,7 @@ def fit(args: argparse.Namespace) -> None:
     train_path = args.data_dir / "train.json"
     examples, source_hash = read_examples(train_path)
     labels = np.asarray([row["toxic"] for row in examples])
-    training_ids, validation_ids = select_fold(labels, args.fold, args.split_seed)
+    training_ids, validation_ids = select_fold(labels, args.fold, args.split_seed, args.n_splits)
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
     print(f"Encoding {len(training_ids)} training and {len(validation_ids)} held-out rows", flush=True)
@@ -259,6 +259,7 @@ def fit(args: argparse.Namespace) -> None:
         "seed": args.seed,
         "split_seed": args.split_seed,
         "fold": args.fold,
+        "n_splits": args.n_splits,
         "training_rows": len(training_ids),
         "validation_rows": len(validation_ids),
         "batch_size": args.batch_size,
@@ -284,7 +285,8 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("data/raw/TOXICN"))
     parser.add_argument("--model-path", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--fold", type=int, default=0, choices=range(5))
+    parser.add_argument("--fold", type=int, default=0)
+    parser.add_argument("--n-splits", type=int, default=5)
     parser.add_argument("--split-seed", type=int, default=20261206)
     parser.add_argument("--seed", type=int, default=271828)
     parser.add_argument("--batch-size", type=int, default=24)
@@ -297,6 +299,8 @@ def main() -> None:
     parser.add_argument("--evidence-weight", type=float, default=0.5)
     parser.add_argument("--save-model", action="store_true")
     args = parser.parse_args()
+    if args.n_splits < 2 or not 0 <= args.fold < args.n_splits:
+        parser.error("n-splits must be at least 2 and fold must be within its range")
     if min(args.batch_size, args.epochs) < 1 or args.max_length < 3 or args.learning_rate <= 0:
         parser.error("max-length must be at least 3; batch-size, epochs, and learning-rate must be positive")
     if args.state_train is not None and args.evidence_weight <= 0:

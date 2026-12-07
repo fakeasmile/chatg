@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import time
 
@@ -13,7 +14,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 from transformers import AutoModel, AutoTokenizer, get_cosine_schedule_with_warmup, set_seed
 
-from toxicn_context_concepts import write
+from toxicn_context_concepts import read, write
 from toxicn_encoder_baseline import read_examples, select_fold, state_arguments
 
 
@@ -50,18 +51,23 @@ def interval_iou(left: torch.Tensor, right: torch.Tensor) -> torch.Tensor:
 
 
 def evidence_loss(scores: torch.Tensor, bounds: torch.Tensor, valid: torch.Tensor,
-                  annotations: torch.Tensor, existence_only: bool) -> torch.Tensor:
+                  annotations: torch.Tensor, existence_only: bool,
+                  weights: torch.Tensor | None = None) -> torch.Tensor:
     present = annotations[..., 0] >= 0
     observed = present.any(dim=-1)
     all_mass = scores.logsumexp(dim=-1)
     denominator = torch.nn.functional.softplus(all_mass)
     if existence_only:
-        return (denominator - torch.where(observed, all_mass, 0)).mean()
+        losses = denominator - torch.where(observed, all_mass, 0)
+        return losses.mean() if weights is None else (losses * weights).sum() / weights.sum()
     eligible = interval_iou(bounds[:, None, :, None], annotations[:, :, None]) >= 0.5
     matching = (eligible & present[:, :, None]).any(dim=-1) & valid[:, None]
     matched_mass = scores.masked_fill(~matching, MASKED_SCORE).logsumexp(dim=-1)
     supervised = ~observed | matching.any(dim=-1)
     error = denominator - torch.where(observed, matched_mass, 0)
+    if weights is not None:
+        observed_weights = weights.masked_fill(~supervised, 0)
+        return (error * observed_weights).sum() / observed_weights.sum().clamp_min(1)
     return error.masked_fill(~supervised, 0).sum() / supervised.sum().clamp_min(1)
 
 
@@ -91,6 +97,14 @@ def fit(args: argparse.Namespace) -> None:
     fit_ids, held_out = select_fold(labels, args.fold, args.split_seed)
     training_texts = {examples[index]["content"] for index in fit_ids}
     source = state_arguments(args.state_train, training_texts)
+    weights_by_row = None
+    if args.decision_weights is not None:
+        payload = read(args.decision_weights)
+        annotation_hash = sha256(args.state_train.read_bytes()).hexdigest()
+        if (payload["train_sha256"], payload["fold"], payload["split_seed"], payload["state_source_sha256"]) != (
+                source_hash, args.fold, args.split_seed, annotation_hash):
+            raise ValueError("Evidence weights do not match the source annotations and training fold")
+        weights_by_row = payload["weights_by_row"]
     tokenizer = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
     documents = []
     for index in fit_ids:
@@ -98,13 +112,16 @@ def fit(args: argparse.Namespace) -> None:
         annotations = [[span for span, kind in source.get(text, {}).items() if kind == {state}]
                        for state in range(STATES)]
         if any(annotations):
-            documents.append((text, annotations))
+            weights = None if weights_by_row is None else weights_by_row[str(index)]
+            if weights is not None and (len(weights) != STATES or not np.isfinite(weights).all() or min(weights) <= 0):
+                raise ValueError(f"Invalid per-state weights for training row {index}")
+            documents.append((text, annotations, weights))
     if not documents or not torch.cuda.is_bf16_supported():
         raise RuntimeError("Training requires aligned concept annotations and a CUDA device with bfloat16 support")
     args.output.mkdir(parents=True, exist_ok=False)
 
     def collate(batch):
-        texts, annotations = zip(*batch, strict=True)
+        texts, annotations, weights = zip(*batch, strict=True)
         tokens = tokenizer(list(texts), padding=True, truncation=True, max_length=args.max_length,
                            pad_to_multiple_of=8, return_offsets_mapping=True, return_tensors="pt")
         count = max(len(intervals) for document in annotations for intervals in document)
@@ -113,7 +130,7 @@ def fit(args: argparse.Namespace) -> None:
             for sign, spans in enumerate(document):
                 if spans:
                     gold[row, sign, :len(spans)] = torch.tensor(spans)
-        return tokens, gold
+        return tokens, gold, None if weights_by_row is None else torch.tensor(weights, dtype=torch.float32)
 
     loader = DataLoader(documents, batch_size=args.batch_size, shuffle=True, collate_fn=collate,
                         generator=torch.Generator().manual_seed(args.seed))
@@ -131,7 +148,7 @@ def fit(args: argparse.Namespace) -> None:
         encoder.train()
         head.train()
         loss_sum = torch.zeros((), device=device)
-        for step, (tokens, gold) in enumerate(loader, 1):
+        for step, (tokens, gold, weights) in enumerate(loader, 1):
             optimizer.zero_grad(set_to_none=True)
             offsets = tokens.pop("offset_mapping").to(device)
             tokens = {name: value.to(device) for name, value in tokens.items()}
@@ -139,7 +156,8 @@ def fit(args: argparse.Namespace) -> None:
                 hidden = encoder(**tokens).last_hidden_state
                 atomic = head(hidden)
             scores, spans, valid = candidate_spans(atomic, offsets)
-            loss = evidence_loss(scores, spans, valid, gold.to(device), args.existence_only)
+            loss = evidence_loss(scores, spans, valid, gold.to(device), args.existence_only,
+                                 None if weights is None else weights.to(device))
             loss.backward()
             torch.nn.utils.clip_grad_norm_(parameters, 1.0)
             optimizer.step()
@@ -155,6 +173,7 @@ def fit(args: argparse.Namespace) -> None:
         "train_sha256": source_hash, "model_path": str(args.model_path), "fold": args.fold, "split_seed": args.split_seed,
         "training_rows": len(documents), "seed": args.seed, "max_length": args.max_length,
         "epochs": args.epochs, "batch_size": args.batch_size, "existence_only": args.existence_only,
+        "decision_weights": str(args.decision_weights) if args.decision_weights is not None else None,
         "state_source": str(args.state_train), "elapsed_seconds": time.monotonic() - start,
     })
 
@@ -172,6 +191,7 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=24)
     parser.add_argument("--epochs", type=int, default=4)
     parser.add_argument("--existence-only", action="store_true")
+    parser.add_argument("--decision-weights", type=Path)
     args = parser.parse_args()
     if min(args.batch_size, args.epochs) < 1 or args.max_length < 8 or args.max_length % 8:
         parser.error("Batch size and epochs must be positive, and max length a positive multiple of 8")
